@@ -38,6 +38,7 @@ const TABS = [
   {id:"myths",     icon:"💡", label:"Myths"},
   {id:"coaching",  icon:"🗣️",  label:"Coaching"},
   {id:"programme", icon:"📅", label:"6 Weeks"},
+  {id:"eightsess",  icon:"🗓️",  label:"8 Sessions"},
   {id:"cv",        icon:"📄", label:"CV Help"},
   {id:"resilience",icon:"💪", label:"Resilience"},
   {id:"resources", icon:"📋", label:"Resources"},
@@ -583,7 +584,7 @@ function AICoachModule(){
     setLoading(true);
     try{
       const res = await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        model:"claude-sonnet-4-5-20250929",
+        model:"claude-sonnet-4-20250514",
         max_tokens:1000,
         system:`You are the TASS Parent and Carer Coach — a warm, direct and expert coach helping Scottish parents and carers support their young person (aged 16–29) through the Modern Apprenticeship application process.
 
@@ -619,10 +620,10 @@ Keep responses focused and mobile-friendly. Use short paragraphs.`,
         messages:newMsgs.map(m=>({role:m.role,content:m.content}))
       })});
       const data = await res.json();
-      const reply = data.content?.[0]?.text || `Error: ${error.message || "Connection issue — please try again."}`;
+      const reply = data.content?.[0]?.text || "Connection issue — please try again.";
       setMessages([...newMsgs,{role:"assistant",content:reply}]);
     }catch{
-      setMessages([...newMsgs,{role:"assistant",content:`Error: ${error.message || "Connection issue — please try again."}`}]);
+      setMessages([...newMsgs,{role:"assistant",content:"Connection issue — please try again."}]);
     }
     setLoading(false);
   }
@@ -662,6 +663,67 @@ Keep responses focused and mobile-friendly. Use short paragraphs.`,
 }
 
 // ─── APP ──────────────────────────────────────────────────────────────────────
+
+function EightSessionModule(){
+  const [week,setWeek]=useState(0);
+  const sessions=[
+    {num:1,title:"Introduction and mindset",icon:"🔍",joint:true,aim:"Establish a shared understanding of ELC Modern Apprenticeships and open a positive conversation between young person and parent/carer.",tasks:["Present the facts: MA is a paid job from day one, entry at 16+, leads to SVQ Level 6/7, no tuition debt","Discuss: what do you already know about childcare as a career?","Debunk myths: apprenticeships are not for people who could not go to university","Introduce Scotland's 1140 hours ELC expansion and what it means for job security","Set up email alerts on Apprenticeships.scot and MyJobScotland"],parentTip:"Your job this session is to listen more than you direct. Ask what appeals to them about the sector — not what you think should appeal.",activity:"Each person writes down 3 things they think the job involves. Compare. Discuss what was surprising."},
+    {num:2,title:"Skills inventory",icon:"📝",joint:false,aim:"Extract all potential CV content from the young person's background — school, college, jobs, volunteering, informal care and personal responsibilities.",tasks:["List every activity: subjects, sports, clubs, jobs, caring roles, hobbies","For each, identify 1–2 skills demonstrated with a specific example","Practice the Action + Skill + Outcome formula on 3 examples","Complete a skills bank worksheet: Activity → Skill → Specific example","Identify 2 STAR examples (Situation, Task, Action, Result) ready to use in CV and interviews"],parentTip:"Help them see professional value in everyday experience. Looking after siblings demonstrates responsibility and time management. Babysitting demonstrates reliability and independent childcare judgment.",activity:"For each of the following, write one CV bullet together: a school subject, a caring or volunteering role, any paid job or home responsibility."},
+    {num:3,title:"CV drafting — structure",icon:"📄",joint:false,aim:"Produce a first draft CV structure. Focus on sections and content — polish comes in Session 4.",tasks:["Read the CV section of this module — understand each section's purpose","Draft the personal profile using the prompts: who you are, what specific experience you have, what you want","Draft the Key Skills section using language from a real ELC job advert","Outline the Education section with all qualifications and relevant courses","Outline the Experience section with all paid, voluntary and informal roles"],parentTip:"Do not write the CV for them. Sit beside them while they type. Ask questions that generate their content: what did you actually do in that role? What was the outcome?",activity:"Read the drafted personal profile aloud. Does it sound like them? Does it mention early years specifically? Does it include any actual evidence, or is it all claims?"},
+    {num:4,title:"CV drafting — writing and review",icon:"✏️",joint:false,aim:"Finalise the CV. Every experience bullet should use an action verb and include a specific detail.",tasks:["Work through each experience bullet using the Action + Skill + Outcome formula","Check: does every bullet start with a strong verb?","Check: does at least one bullet include a specific number?","Check: does the CV mention SSSC and PVG commitment?","Paste the draft into the AI Coach for feedback and make one round of revisions"],parentTip:"Be honest in feedback — kind but specific. 'That bullet is a bit vague — can you tell me exactly what you did and how many children were involved?' is more useful than 'That's good.'",activity:"Take the weakest experience bullet in the draft. Rewrite it together using Action + Skill + Outcome."},
+    {num:5,title:"Interview preparation",icon:"🎤",joint:false,aim:"Build confidence and practical skill for ELC-specific interviews through structured practice.",tasks:["Read the Interview tab — study the strong answer examples","Run a mock interview using the 7 questions in this module","Record one answer on a phone — watch it back and note pace, eye contact and clarity","Prepare 3 questions to ask the interviewer — including a reference to the Care Inspectorate report","Research the specific nursery or council before any real interview"],parentTip:"Role-play the hardest question first: 'How would you handle a disclosure from a child?' If they can answer that confidently, the rest of the interview will feel manageable by comparison.",activity:"Role-play the safeguarding question: 'What would you do if a child made a disclosure to you?' Use the correct procedure: receive, record, report."},
+    {num:6,title:"Application strategy",icon:"📮",joint:false,aim:"Submit first applications and build the habit of regular, targeted applying.",tasks:["Choose 2–3 real vacancies — one council via MyJobScotland, one private nursery","For each: read the person specification and adjust the CV profile and skills section","Submit the applications — do not wait for the CV to be perfect","Set up a simple tracking note: employer, role, date applied, outcome","Identify 3 more roles to apply to in the following two weeks"],parentTip:"Quality over quantity. Two tailored applications will consistently outperform ten generic ones. Help them resist the pressure to spray and hope.",activity:"Take one council job advert. List every Essential criterion in the person specification. Check how many are addressed in the supporting statement. Any missing?"},
+    {num:7,title:"Parent/carer workshop",icon:"🏠",joint:true,aim:"Equip parents and carers with the knowledge and skills to support without taking over.",tasks:["Present data on ELC MA benefits: paid from day one, strong job security, clear progression","Discuss how to start the conversation at home — open questions, not instructions","Role-play: parent responding to a discouraged young person who says 'I'm not good enough for this'","Discuss what not to do: write the CV for them, compare to other young people, express anxiety about their future","Provide conversation scripts for the four most common difficult situations"],parentTip:"Your emotional response to their rejections is one of the most powerful signals you send. Practice the phrase: 'That's disappointing. What can we learn from it? What's next?'",activity:"Together, write down 3 things the young person is genuinely better at now than they were at the start of this programme. These are evidence of real progress — say so explicitly."},
+    {num:8,title:"Final wrap and resilience",icon:"💪",joint:true,aim:"Consolidate learning, build forward momentum and establish the ongoing habits that lead to success.",tasks:["Review what has worked in the programme — what skills have improved?","Analyse any rejections constructively: what information do they provide?","Update the CV with anything new since Session 3 — new experience, course completed, new reference","Set a 2-week plan: specific applications to complete, specific preparation to do","Choose 2–3 positive affirmations from the Resilience section and commit to using them daily"],parentTip:"The work does not stop here. The 8 sessions build habits and skills. Help them see the application process as ongoing — not something to finish, but something to maintain.",activity:"Each person shares one thing they will do differently in the next application because of this programme."},
+  ];
+  const s=sessions[week];
+  return (
+    <div>
+      <PageHeader icon="📅" title="8-Session Coaching Programme" subtitle="A structured 8-session plan for parents and carers supporting a young person through their apprenticeship application."/>
+      <InfoBox text="Sessions 1, 7 and 8 involve parents and the young person together. Sessions 2–6 are youth-focused. Adapt the pace — some sessions may take two weeks. That is fine." type="info"/>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>
+        {sessions.map((s,i)=>(
+          <button key={i} onClick={()=>setWeek(i)} style={{background:week===i?NAVY:WHITE,color:week===i?WHITE:MID,border:`1px solid ${week===i?NAVY:"#E2E8F0"}`,borderRadius:20,padding:"6px 12px",fontSize:11,fontWeight:week===i?800:400,cursor:"pointer",fontFamily:"inherit",textTransform:"uppercase"}}>
+            S{s.num} {s.icon}
+          </button>
+        ))}
+      </div>
+      <Card>
+        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
+          <span style={{fontSize:22}}>{s.icon}</span>
+          <div>
+            <p style={{color:MID,fontSize:11,margin:0,textTransform:"uppercase",letterSpacing:0.5}}>Session {s.num} {s.joint?"· Joint (youth + parent)":"· Youth"}</p>
+            <p style={{color:NAVY,fontWeight:800,fontSize:15,margin:0}}>{s.title}</p>
+          </div>
+        </div>
+        <div style={{height:2,width:32,background:AMBER,borderRadius:2,marginBottom:12,marginTop:6}}/>
+        <p style={{color:TEAL,fontSize:11,fontWeight:700,textTransform:"uppercase",margin:"0 0 6px"}}>Aim</p>
+        <p style={{color:"#444",fontSize:14,lineHeight:1.65,margin:"0 0 14px"}}>{s.aim}</p>
+        <p style={{color:TEAL,fontSize:11,fontWeight:700,textTransform:"uppercase",margin:"0 0 8px"}}>Tasks</p>
+        {s.tasks.map((t,i)=>(
+          <div key={i} style={{display:"flex",gap:10,marginBottom:8,alignItems:"flex-start"}}>
+            <div style={{width:20,height:20,border:`2px solid ${AMBER}`,borderRadius:4,flexShrink:0,marginTop:1}}/>
+            <p style={{color:"#444",fontSize:13,lineHeight:1.55,margin:0}}>{t}</p>
+          </div>
+        ))}
+        <div style={{background:"#EFF6FF",borderLeft:`3px solid ${TEAL}`,borderRadius:8,padding:"10px 12px",margin:"14px 0"}}>
+          <p style={{color:TEAL,fontWeight:700,fontSize:11,textTransform:"uppercase",margin:"0 0 4px"}}>Coach/parent tip</p>
+          <p style={{color:"#1A5276",fontSize:13,lineHeight:1.65,margin:0}}>{s.parentTip}</p>
+        </div>
+        <div style={{background:"#FAF5FF",borderLeft:`3px solid #6B21A8`,borderRadius:8,padding:"10px 12px"}}>
+          <p style={{color:"#6B21A8",fontWeight:700,fontSize:11,textTransform:"uppercase",margin:"0 0 4px"}}>Session activity</p>
+          <p style={{color:"#3B0764",fontSize:13,lineHeight:1.65,margin:0}}>{s.activity}</p>
+        </div>
+      </Card>
+      <div style={{display:"flex",gap:10}}>
+        {week>0&&<button onClick={()=>setWeek(w=>w-1)} style={{flex:1,padding:12,background:WHITE,border:"1px solid #E2E8F0",color:NAVY,borderRadius:8,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>← Previous</button>}
+        {week<sessions.length-1&&<button onClick={()=>setWeek(w=>w+1)} style={{flex:1,padding:12,background:AMBER,border:"none",color:NAVY,borderRadius:8,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Next session →</button>}
+      </div>
+    </div>
+  );
+}
+
+// ─── AI COACH ─────────────────────────────────────────────────────────────────
 export default function TASSParentGuide(){
   const [tab,setTab] = useState("home");
   const current = TABS.find(t=>t.id===tab);
@@ -688,6 +750,7 @@ export default function TASSParentGuide(){
         {tab==="resilience" && <ResilienceModule/>}
         {tab==="resources"  && <ResourcesModule/>}
         {tab==="coach"      && <AICoachModule/>}
+        {tab==="eightsess"  && <EightSessionModule/>}
       </div>
       <div style={{position:"fixed",bottom:0,left:0,right:0,background:WHITE,borderTop:"1px solid #E2E8F0",display:"flex",justifyContent:"center",padding:"8px 2px 12px",zIndex:100,boxShadow:"0 -2px 12px rgba(0,0,0,0.06)"}}>
         {TABS.map(t=>(
