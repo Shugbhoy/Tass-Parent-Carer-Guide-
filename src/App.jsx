@@ -108,28 +108,19 @@ function HomeModule({setTab}){
     {id:"myths",     icon:"💡", title:"Myths Busted",           desc:"The most common things parents believe that are not true"},
     {id:"coaching",  icon:"🗣️",  title:"How to Coach",          desc:"Conversations that help — and mistakes that accidentally hurt"},
     {id:"programme", icon:"📅", title:"6-Week Programme",       desc:"A structured plan you and your young person can follow together"},
-    {id:"cv",        icon:"📄", title:"CV Help for Parents, Carers and Teachers",    desc:"How to help with CVs without writing them yourself"},
+    {id:"cv",        icon:"📄", title:"CV Help for Parents",    desc:"How to help with CVs without writing them yourself"},
     {id:"resilience",icon:"💪", title:"Handling Rejection",     desc:"How to keep them going when the rejections come"},
     {id:"resources", icon:"📋", title:"Scottish Resources",     desc:"The websites, contacts and services you actually need"},
     {id:"coach",     icon:"🤖", title:"AI Coach",               desc:"Ask anything — tailored advice for your specific situation"},
   ];
   return (
     <div>
-      <div style={{background:`linear-gradient(135deg, ${NAVY} 0%, #1A3060 100%)`,borderRadius:14,padding:"32px 20px 20px",display:"flex",flexDirection:"column",alignItems:"center",gap:12,marginBottom:20}}>
+      <div style={{background:`linear-gradient(135deg, ${NAVY} 0%, #1A3060 100%)`,borderRadius:14,padding:"32px 20px 28px",display:"flex",justifyContent:"center",marginBottom:20}}>
         <TASSLogo size="lg" theme="dark"/>
-        <a href="https://theapprenticeshipsuccesssystem.co.uk"
-          style={{display:"flex",alignItems:"center",gap:6,textDecoration:"none",background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",borderRadius:99,padding:"5px 14px"}}>
-          <span style={{fontSize:12}}>🏠</span>
-          <span style={{color:"rgba(255,255,255,0.8)",fontSize:11,fontWeight:700,letterSpacing:"0.05em"}}>All Modules</span>
-        </a>
       </div>
       <Card style={{borderLeft:`4px solid ${AMBER}`,background:"#FFFBEB"}}>
         <p style={{color:"#666",fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:0.5,margin:"0 0 4px"}}>Parents, Carers and Teachers Guide</p>
-        <p style={{color:NAVY,fontSize:14,lineHeight:1.7,margin:0}}>This guide is for the parents, carers, teachers and family members supporting a young person through the apprenticeship process. You do not need to be an expert. You need to know how to help without taking over — and how to keep them going when it gets hard.</p>
-      </Card>
-      <Card style={{borderLeft:`4px solid #4338CA`,background:"#EEF2FF",marginBottom:12}}>
-        <p style={{color:"#312E81",fontWeight:700,fontSize:12,margin:"0 0 6px",textTransform:"uppercase",letterSpacing:0.5}}>For teachers and guidance advisers</p>
-        <p style={{color:"#312E81",fontSize:13,lineHeight:1.65,margin:0}}>This module gives you a structured framework for supporting young people through the Modern Apprenticeship process. Use it to facilitate group discussions, assign sections as guided homework, or work through the 6-week programme with individual students. Every section can be used independently or as part of a full programme.</p>
+        <p style={{color:NAVY,fontSize:14,lineHeight:1.7,margin:0}}>This guide is for the parents, carers, guardians and family members supporting a young person through the apprenticeship process. You do not need to be an expert. You need to know how to help without taking over — and how to keep them going when it gets hard.</p>
       </Card>
       <Card style={{borderLeft:`4px solid ${TEAL}`,background:"#EFF6FF",marginBottom:20}}>
         <p style={{color:"#1A5276",fontWeight:700,fontSize:13,margin:"0 0 4px",textTransform:"uppercase",letterSpacing:0.5}}>Who this is for</p>
@@ -158,7 +149,7 @@ function HomeModule({setTab}){
 function WhyModule(){
   return (
     <div>
-      <PageHeader icon="❓" title="Why Apprenticeships?" subtitle="The facts every parent, carer and teacher needs — before the conversations start."/>
+      <PageHeader icon="❓" title="Why Apprenticeships?" subtitle="The facts every parent and carer needs — before the conversations start."/>
       <Card style={{borderLeft:`4px solid ${AMBER}`,background:"#FFFBEB"}}>
         <p style={{color:"#92400E",fontWeight:800,fontSize:15,margin:"0 0 6px"}}>The most important thing to understand</p>
         <p style={{color:"#92400E",fontSize:14,lineHeight:1.7,margin:0}}>A Modern Apprenticeship is a <strong>real job with structured training</strong>. It is not a consolation prize for people who did not get into university. It is a paid employment contract with a recognised qualification at the end of it.</p>
@@ -226,7 +217,7 @@ function CoachingModule(){
     {title:"Set up a regular check-in",content:"Structure reduces anxiety. A weekly 20-minute check-in — not a grilling, a conversation — does more than multiple ad-hoc comments throughout the week.\n\nFormat:\n• What did you do this week on applications?\n• What felt hard?\n• What is the plan for next week?\n\nKeep it brief. Keep it consistent. The regularity signals that this is a shared priority without turning every family interaction into a job-hunting discussion."},
   ];
   const donts = [
-    {title:"Write the CV for them",content:"This is the most common mistake. It is understandable — you want them to succeed and you can see what is needed — but it backfires in three ways.\n\n1. The CV will not sound like them. Experienced recruiters notice immediately when a CV has been written by a parent, carer or teacher rather than a young person.\n2. They cannot defend it at interview. If they did not write it, they do not own it and they cannot speak confidently to its contents.\n3. It removes the learning. Writing a CV is a skill they will use for life. Doing it for them denies that development.\n\nYour job: ask questions that help them generate the content, then help them check the result. Never open a blank document and start typing."},
+    {title:"Write the CV for them",content:"This is the most common mistake. It is understandable — you want them to succeed and you can see what is needed — but it backfires in three ways.\n\n1. The CV will not sound like them. Experienced recruiters notice immediately when a CV has been written by a parent rather than a young person.\n2. They cannot defend it at interview. If they did not write it, they do not own it and they cannot speak confidently to its contents.\n3. It removes the learning. Writing a CV is a skill they will use for life. Doing it for them denies that development.\n\nYour job: ask questions that help them generate the content, then help them check the result. Never open a blank document and start typing."},
     {title:"Compare them to other young people",content:"'Your cousin got an apprenticeship at 16.' 'Your friend from school has already had two interviews.' 'Other people manage to do this.'\n\nThese comparisons feel like they motivate. They do not. They create shame, which shuts down effort and creates avoidance.\n\nEvery young person's timeline is different. Comparison to peers is one of the fastest ways to erode the confidence they need to keep applying."},
     {title:"Express anxiety about their future in front of them",content:"Parents carry real worry about their child's future. That worry is natural and valid. But expressing it directly — especially repeatedly — transfers the anxiety to the young person and makes the process feel heavier than it already is.\n\nIf you are worried, talk to another adult. When talking to your young person, lead with calm confidence: 'I think you have a lot to offer. Let's focus on making sure employers can see that.'"},
     {title:"Treat rejection as failure",content:"If you react to a rejection with visible disappointment, frustration or despair, the young person will learn that rejection means they have let you down. This makes them less likely to apply again because they want to avoid repeating that experience.\n\nThe correct response to every rejection: 'That is disappointing but completely normal. What can we learn from it? What is next?'\n\nYour emotional response to their rejections is one of the most powerful signals you send about the process."},
@@ -345,7 +336,7 @@ function ProgrammeModule(){
   const w = weeks[week];
   return (
     <div>
-      <PageHeader icon="📅" title="6-Week Programme" subtitle="A structured plan for parents, carers and teachers to work through with their young person."/>
+      <PageHeader icon="📅" title="6-Week Programme" subtitle="A structured plan for parents and carers to work through with their young person."/>
       <InfoBox text="This programme is a guide, not a rigid schedule. Adapt the pace to your young person's situation. Some weeks may take two weeks. That is fine." type="info"/>
       <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16}}>
         {weeks.map((w,i)=>(
@@ -373,7 +364,7 @@ function ProgrammeModule(){
           </div>
         ))}
         <div style={{background:"#EFF6FF",borderLeft:`3px solid ${TEAL}`,borderRadius:8,padding:"10px 12px",margin:"14px 0"}}>
-          <p style={{color:TEAL,fontWeight:700,fontSize:11,textTransform:"uppercase",margin:"0 0 4px"}}>Parent / Carer / Teacher tip</p>
+          <p style={{color:TEAL,fontWeight:700,fontSize:11,textTransform:"uppercase",margin:"0 0 4px"}}>Parent tip</p>
           <p style={{color:"#1A5276",fontSize:13,lineHeight:1.65,margin:0}}>{w.parentTip}</p>
         </div>
         <div style={{background:"#FAF5FF",borderLeft:`3px solid ${PLUM}`,borderRadius:8,padding:"10px 12px"}}>
@@ -432,7 +423,7 @@ function ResilienceModule(){
     <div>
       <PageHeader icon="💪" title="Handling Rejection" subtitle="How to support your young person through the inevitable setbacks — and how to keep yourself steady too."/>
       <div style={{display:"flex",gap:6,marginBottom:16}}>
-        {[{id:"rejection",label:"Rejection guide"},{id:"parent",label:"Parent, Carer and Teacher Wellbeing"},{id:"affirmations",label:"Affirmations"},{id:"warning",label:"Warning signs"}].map(v=>(
+        {[{id:"rejection",label:"Rejection guide"},{id:"parent",label:"Parent wellbeing"},{id:"affirmations",label:"Affirmations"},{id:"warning",label:"Warning signs"}].map(v=>(
           <button key={v.id} onClick={()=>setView(v.id)} style={{flex:1,padding:"8px 4px",background:view===v.id?NAVY:WHITE,color:view===v.id?WHITE:MID,border:`1px solid ${view===v.id?NAVY:"#E2E8F0"}`,borderRadius:8,fontWeight:view===v.id?700:400,fontSize:10,cursor:"pointer",fontFamily:"inherit",textTransform:"uppercase",letterSpacing:0.2}}>
             {v.label}
           </button>
@@ -459,7 +450,7 @@ function ResilienceModule(){
       )}
       {view==="parent" && (
         <div>
-          <InfoBox text="Parents, carers and teachers also find this process hard. Your own anxiety about your young person's future is valid — but it needs managing so it does not transfer to them." type="purple"/>
+          <InfoBox text="Parents and carers also find this process hard. Your own anxiety about your young person's future is valid — but it needs managing so it does not transfer to them." type="purple"/>
           <Accordion accentColor={PLUM} items={[
             {title:"Your anxiety is real but containable",content:"Most parents are genuinely worried about their child's future. That worry is natural and comes from care. The challenge is that anxiety is contagious — if your young person senses your fear, it amplifies their own.\n\nPractical strategies:\n• Keep your worried thoughts in a separate conversation — with a partner, a friend, or a journal — rather than with your young person\n• When you feel yourself wanting to panic-apply to 30 employers on their behalf, pause\n• Remind yourself: the process takes time. Most people who persist eventually succeed."},
             {title:"Taking care of yourself during a long search",content:"If your young person's apprenticeship search extends over many months, the sustained worry can be genuinely exhausting for parents too.\n\nThis is normal. It does not mean you are failing as a parent.\n\nWhat helps:\n• Separate your identity from their outcome — their success or failure at this stage does not reflect on your parenting\n• Maintain your own interests and relationships throughout — if you make their search your entire focus, you will burn out\n• Celebrate your own progress too: you are learning new things, developing new skills as a coach\n• Connect with other parents in similar situations — many communities have parent support networks around young people's employment"},
@@ -592,9 +583,9 @@ function AICoachModule(){
     setLoading(true);
     try{
       const res = await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        model:"claude-sonnet-4-20250514",
+        model:"claude-sonnet-4-5-20250929",
         max_tokens:1000,
-        system:`You are the TASS Parents, Carers and Teachers Coach — a warm, direct and expert coach helping Scottish parents, carers and teachers support their young person (aged 16–29) through the Modern Apprenticeship application process.
+        system:`You are the TASS Parent and Carer Coach — a warm, direct and expert coach helping Scottish parents and carers support their young person (aged 16–29) through the Modern Apprenticeship application process.
 
 Your approach:
 - Speak to the parent, not to the young person. Your job is to help the parent be a better support.
@@ -685,8 +676,19 @@ export default function TASSParentGuide(){
             <div style={{color:"rgba(255,255,255,0.6)",fontWeight:700,fontSize:11,textTransform:"uppercase",letterSpacing:0.5}}>Parents, Carers and Teachers Guide</div>
             <div style={{color:WHITE,fontSize:13,fontWeight:700,marginTop:2}}>{current?.icon} {current?.label}</div>
           </div>
-          <a href="https://theapprenticeshipsuccesssystem.co.uk" 
-            style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,textDecoration:"none",flexShrink:0,opacity:0.75,padding:"4px 6px",borderRadius:8,border:"1px solid rgba(255,255,255,0.15)"}}>
+          <button onClick={()=>setTab("home")} style={{
+            display:"flex",flexDirection:"column",alignItems:"center",gap:2,
+            background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",
+            borderRadius:8,padding:"5px 10px",cursor:"pointer",flexShrink:0,
+          }}>
+            <span style={{fontSize:14}}>⬅️</span>
+            <span style={{color:"rgba(255,255,255,0.8)",fontSize:8,fontWeight:700,textTransform:"uppercase",letterSpacing:0.5,whiteSpace:"nowrap"}}>Module</span>
+          </button>
+          <a href="https://theapprenticeshipsuccesssystem.co.uk" style={{
+            display:"flex",flexDirection:"column",alignItems:"center",gap:2,
+            textDecoration:"none",background:"rgba(255,255,255,0.1)",
+            border:"1px solid rgba(255,255,255,0.2)",borderRadius:8,padding:"5px 10px",flexShrink:0,
+          }}>
             <span style={{fontSize:14}}>🏠</span>
             <span style={{color:"rgba(255,255,255,0.8)",fontSize:8,fontWeight:700,textTransform:"uppercase",letterSpacing:0.5,whiteSpace:"nowrap"}}>All Modules</span>
           </a>
